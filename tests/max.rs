@@ -25,6 +25,22 @@ fn test_make() {
 }
 
 #[test]
+fn test_core_error() {
+    let mut max = make_max6675([
+        Transaction::transaction_start(),
+        Transaction::read_vec(0x0004_u16.to_be_bytes().to_vec()),
+        Transaction::transaction_end(),
+    ])
+    .unwrap();
+
+    let error = max.read_celsius().unwrap_err();
+    let error: &dyn core::error::Error = &error;
+    assert!(error.source().is_none());
+    assert!(error.to_string().contains("open circuit"));
+    max.free().done();
+}
+
+#[test]
 fn test_celsius() {
     let mut max = make_max6675(EXP_TEMP.clone()).unwrap();
     assert_approx_eq!(max.read_celsius().unwrap().into_inner(), 37_f32);

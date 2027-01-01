@@ -2,6 +2,7 @@
 name = "max6675-hal"
 version = "2.0.0"
 edition = "2021"
+rust-version = "1.81"
 description = "An embedded-hal driver for the MAX6675 digital thermocouple converter."
 license = "MIT"
 authors = ["Barrett <contact@barretts.club>"]
@@ -13,7 +14,7 @@ categories = ["embedded", "hardware-support", "no-std", "science::robotics"]
 exclude = [".github", "examples", "tests", "deny.toml"]
 
 [features]
-# /// The `std` feature unlocks the `std::error::Error` impl for `Max6675Error`.
+# Retained for compatibility. Max6675Error implements core::error::Error without std.
 std = []
 
 [dependencies]
